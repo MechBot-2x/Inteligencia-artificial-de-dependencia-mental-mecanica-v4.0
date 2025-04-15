@@ -129,6 +129,7 @@ mechanicalmind-ai/
 └── examples/
     ├── basic_usage.py
     └── advanced_config.py
+    
 ```
 
 Este diseño para v4.0:
