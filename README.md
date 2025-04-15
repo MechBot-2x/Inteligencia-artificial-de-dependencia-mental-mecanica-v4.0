@@ -102,6 +102,7 @@ Apache 2.0 - Ver [LICENSE](LICENSE)
 
 ```
 mechanicalmind-ai/
+.
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
@@ -128,8 +129,7 @@ mechanicalmind-ai/
 │   └── api.md
 └── examples/
     ├── basic_usage.py
-    └── advanced_config.py
-    
+    └── advanced_config.py  
 ```
 
 Este diseño para v4.0:
