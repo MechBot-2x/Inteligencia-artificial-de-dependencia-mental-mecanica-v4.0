@@ -102,7 +102,6 @@ Apache 2.0 - Ver [LICENSE](LICENSE)
 
 ```
 mechanicalmind-ai/
-.
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
