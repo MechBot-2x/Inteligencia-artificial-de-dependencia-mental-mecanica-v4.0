@@ -274,4 +274,4 @@ mmai doctor --ci-check
 1. Configuración para Azure Pipelines
 2. Integración con SonarQube/Snyk
 3. Ejemplos para monorepos
-4. Workflows multi-idioma
+4. Workflows multi-idioma.
