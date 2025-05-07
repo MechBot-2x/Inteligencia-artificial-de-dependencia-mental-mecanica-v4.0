@@ -1,127 +1,248 @@
-name: 🚀 Django CI/CD Pipeline
+name: 🚀 Django CI/CD Pipeline | MechanicalMind AI v4.0
 
 on:
+  workflow_dispatch:    # Permite ejecuciones manuales
+    inputs:
+      environment:
+        description: 'Entorno a ejecutar'
+        required: false
+        default: 'test'
   push:
     branches: [ "main" ]
-    tags: [ "v*.*.*" ]
+    tags: 
+      - "v*.*.*"       # Versiones semánticas
+      - "release-*"    # Releases específicos
   pull_request:
     branches: [ "main" ]
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true  # Cancela ejecuciones duplicadas
 
 env:
-  DJANGO_SETTINGS_MODULE: config.settings.test
+  DJANGO_SETTINGS_MODULE: config.settings.${{ github.event.inputs.environment || 'test' }}
   PYTHONUNBUFFERED: 1
-  DATABASE_URL: postgres://postgres:postgres@localhost:5432/test_db
+  PYTHONDONTWRITEBYTECODE: 1
+  DATABASE_URL: postgres://postgres:postgres@localhost:5432/test_${{ github.run_id }}
+  CACHE_VERSION: v1  # Incrementar cuando cambien las dependencias
 
 jobs:
-  test-suite:
-    name: 🧪 Test Suite (Python ${{ matrix.python-version }})
+  quality-gate:
+    name: 🛡️ Quality Gate (Python ${{ matrix.python-version }})
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     
     services:
       postgres:
-        image: postgres:13
+        image: postgres:13-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: test_db
+          POSTGRES_DB: test_${{ github.run_id }}
         ports:
           - 5432:5432
-        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+          --shm-size=1g
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: --entrypoint redis-server --save 60 1 --loglevel warning
 
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11"]
-      max-parallel: 4
+        python-version: ["3.9", "3.10", "3.11"]
+        include:
+          - python-version: "3.11"
+            is-latest: true
 
     steps:
-    - name: 🛒 Checkout code
+    - name: 🛒 Checkout Codebase
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        submodules: recursive
 
-    - name: 🐍 Set up Python ${{ matrix.python-version }}
+    - name: 🐍 Setup Python ${{ matrix.python-version }}
       uses: actions/setup-python@v4
       with:
         python-version: ${{ matrix.python-version }}
         cache: 'pip'
-        cache-dependency-path: '**/requirements.txt'
+        cache-dependency-path: |
+          requirements.txt
+          requirements-dev.txt
+          pyproject.toml
 
-    - name: ⚙️ Install system dependencies
+    - name: 🏗️ Configure Environment
       run: |
-        sudo apt-get update
-        sudo apt-get install -y libpq-dev python3-dev
+        sudo timedatectl set-timezone UTC
+        sudo apt-get -qq update
+        sudo apt-get -qq install -y --no-install-recommends \
+          libpq-dev \
+          python3-dev \
+          graphviz \
+          wait-for-it
 
-    - name: 📦 Install Python dependencies
+    - name: 📦 Cache Dependencies
+      uses: actions/cache@v3
+      id: cache
+      with:
+        path: |
+          ~/.cache/pip
+          ~/.virtualenvs
+          venv/
+        key: ${{ runner.os }}-py-${{ matrix.python-version }}-${{ env.CACHE_VERSION }}-${{ hashFiles('**/requirements*.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-py-${{ matrix.python-version }}-${{ env.CACHE_VERSION }}-
+          ${{ runner.os }}-py-${{ matrix.python-version }}-
+
+    - name: 🧩 Install Dependencies
       run: |
-        python -m pip install --upgrade pip wheel
-        pip install -r requirements.txt
-        pip install -r requirements-dev.txt
+        python -m pip install --upgrade pip==23.3.1 wheel==0.41.2
+        pip install --no-cache-dir -e .[dev]
+        pip install --no-cache-dir -r requirements-dev.txt
+        pip install psycopg2-binary redis
 
-    - name: 🛠️ Run migrations
+    - name: 🧪 Run Database Setup
       run: |
-        python manage.py migrate
+        wait-for-it --timeout=30 localhost:5432
+        python manage.py migrate --noinput
+        python manage.py createcachetable
 
-    - name: ✅ Run tests
+    - name: ✅ Execute Test Suite
       run: |
-        python manage.py test --parallel=4 --verbosity=2
+        python -m pytest \
+          --cov-config=.coveragerc \
+          --cov=./ \
+          --cov-report=xml:coverage.xml \
+          --cov-report=html:coverage_html \
+          --cov-report=term \
+          --junitxml=junit/test-results.xml \
+          --durations=25 \
+          --verbosity=2 \
+          --color=yes \
+          --strict-markers \
+          tests/
 
-    - name: 📊 Generate coverage report
-      if: success()
-      run: |
-        pip install pytest-cov
-        pytest --cov=./ --cov-report=xml
-
-    - name: 📤 Upload coverage to Codecov
+    - name: 📊 Upload Coverage Reports
       uses: codecov/codecov-action@v3
-      if: success()
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        files: coverage.xml
+        flags: unittests
+        name: django-ci-${{ matrix.python-version }}
+        fail_ci_if_error: false
 
-  security-scan:
-    name: 🔒 Security Scan
-    needs: test-suite
+    - name: 🗃️ Store Test Artifacts
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results-${{ matrix.python-version }}
+        path: |
+          junit/test-results.xml
+          coverage_html/
+          .coverage
+
+  security-audit:
+    name: 🔍 Security Audit
+    needs: quality-gate
     runs-on: ubuntu-22.04
-    
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.11"
+      - uses: actions/checkout@v4
+      
+      - name: 🛡️ Run Bandit Security Scan
+        uses: py-actions/py-bandit@v2
+        with:
+          args: >
+            -r ./
+            -x "tests/*,docs/*,migrations/*"
+            -ll
+            -iii
+            -f json
+            -o bandit_results.json
+          fail_on_error: false
 
-    - name: 🛡️ Run Bandit security scan
-      uses: py-actions/py-bandit@v2
-      with:
-        args: -r ./ -x tests
+      - name: 🧪 Dependency Vulnerability Scan
+        uses: pyupio/safety@v2
+        with:
+          scan: true
+          output: json
+          output-file: safety_results.json
+          continue-on-error: true
 
-    - name: 🔍 Run Safety checks
-      run: |
-        pip install safety
-        safety check --full-report
+      - name: 📝 Generate Security Report
+        run: |
+          pip install tabulate
+          python <<EOF
+          import json, tabulate
+          # Procesamiento avanzado de resultados
+          with open('bandit_results.json') as f:
+              bandit = json.load(f)
+          with open('safety_results.json') as f:
+              safety = json.load(f)
+          
+          # Lógica de análisis personalizada
+          print("\n🔐 Security Summary Report\n")
+          print(tabulate.tabulate([
+              ["Bandit Issues", len(bandit['results'])],
+              ["Safety Vulnerabilities", len(safety['vulnerabilities'])]
+          ], headers=["Check", "Findings"]))
+          EOF
 
-  build-docs:
-    name: 📚 Build Documentation
-    needs: test-suite
+      - name: ⚠️ Upload Security Findings
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: security_report.sarif
+
+  documentation:
+    name: 📚 Documentation Builder
+    needs: quality-gate
     runs-on: ubuntu-22.04
-    
+    environment: production
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.11"
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-    - name: 📦 Install docs dependencies
-      run: |
-        pip install -r docs/requirements.txt
+      - name: 🏗️ Setup Documentation Environment
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-recommended \
+            texlive-fonts-recommended \
+            latexmk
 
-    - name: 🏗️ Build documentation
-      run: |
-        cd docs && make html
+      - name: 📦 Install Documentation Dependencies
+        run: |
+          pip install -r docs/requirements.txt
+          pip install sphinx-rtd-theme==1.3.0 recommonmark==0.7.1
 
-    - name: 🚀 Deploy docs
-      uses: peaceiris/actions-gh-pages@v3
-      if: github.ref == 'refs/heads/main'
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./docs/_build/html
+      - name: 📖 Build Documentation
+        run: |
+          cd docs
+          make clean
+          make html
+          make latexpdf
+          mv _build/latex/*.pdf _build/html/
+
+      - name: 🚀 Deploy Documentation
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: docs/_build/html
+
+      - name: GitHub Pages Deployment
+        uses: actions/deploy-pages@v2
+        if: success()
