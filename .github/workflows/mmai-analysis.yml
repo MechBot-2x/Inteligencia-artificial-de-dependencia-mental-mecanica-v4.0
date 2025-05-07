@@ -1,0 +1,40 @@
+name: MechanicalMind Dependency Analysis
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ '*' ]
+
+jobs:
+  analyze:
+    name: Analyze Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up MechanicalMind
+      uses: mechanicalmind/ai-action@v4
+      with:
+        api-key: ${{ secrets.MMAI_API_KEY }}
+        setup-cache: true
+        
+    - name: Run Full Analysis
+      run: |
+        mmai analyze . \
+          --output junit \
+          --output html \
+          --strict-mode
+        
+    - name: Upload HTML Report
+      uses: actions/upload-artifact@v3
+      with:
+        name: dependency-report
+        path: report.html
+        
+    - name: Publish JUnit Results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        files: report.xml
