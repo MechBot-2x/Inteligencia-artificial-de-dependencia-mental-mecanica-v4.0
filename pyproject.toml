@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mechanicalmind"
+version = "4.0.0"
+description = "MechanicalMind Dependency AI System"
+requires-python = ">=3.8"
+dependencies = [
+    "django==4.2.20",
+    "psycopg2-binary==2.9.9",
+    "python-dotenv==1.0.0"
+]
