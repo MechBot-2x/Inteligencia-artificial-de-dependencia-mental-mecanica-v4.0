@@ -1,0 +1,8 @@
+## 4. Ejecución del Proceso
+
+```bash
+# Comando para iniciar revisión
+./scripts/start_review.py --feature FR-XXX
+
+# Verificar estado
+./scripts/review_status.py FR-XXX
