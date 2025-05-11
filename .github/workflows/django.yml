@@ -1,10 +1,3 @@
-# Solución para el Error de actions/upload-artifact@v3 en CI/CD
-
-El error indica problemas con la acción `actions/upload-artifact@v3`. Esto puede ocurrir por varias razones. Aquí está la solución completa:
-
-## Versión Corregida del Workflow
-
-```yaml
 name: 🚀 Django CI/CD Pipeline
 
 on:
