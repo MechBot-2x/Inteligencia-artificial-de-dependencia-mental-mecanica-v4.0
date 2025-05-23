@@ -1,5 +1,7 @@
-mechanicalmind-ai/
+## Estructura de Archivos del Proyecto v4.0
+
 ```
+mechanicalmind-ai/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml                  # Integración continua
@@ -39,3 +41,4 @@ mechanicalmind-ai/
     ├── basic_usage.py              # Ejemplo básico
     └── advanced_config.py          # Configuración avanzada
 ```
+
