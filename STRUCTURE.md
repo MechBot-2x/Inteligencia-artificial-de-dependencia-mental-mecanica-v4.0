@@ -1,4 +1,5 @@
 mechanicalmind-ai/
+```
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml                  # Integración continua
@@ -37,3 +38,4 @@ mechanicalmind-ai/
 └── examples/                       # Ejemplos prácticos
     ├── basic_usage.py              # Ejemplo básico
     └── advanced_config.py          # Configuración avanzada
+```
