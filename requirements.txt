@@ -36,9 +36,9 @@ anomaly-detector==3.0.1        # Identificación de distorsiones
 #reality-debugger==1.3.5        # Diagnóstico de anomalías
 #test-dimensions==2.0.0         # Paquete de pruebas multiversales
 
-[docs]
-quantum-docs==5.1.0            # Generación de documentación holográfica
-temporal-formatter==1.2.1      # Organización de líneas temporales
+#[docs]
+#quantum-docs==5.1.0            # Generación de documentación holográfica
+#temporal-formatter==1.2.1      # Organización de líneas temporales
 
 # RESTRICCIONES DE HARDWARE CUÁNTICO
 quantum-core>=3.0.0 ; platform_machine == "quantum_x64"
