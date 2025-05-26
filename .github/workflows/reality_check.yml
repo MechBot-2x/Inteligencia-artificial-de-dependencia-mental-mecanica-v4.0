@@ -1,4 +1,4 @@
-  ,- name: "Estabilización de Realidad"
+  ,- name: "reality check"
     runs-on: quantum-ubuntu-24.04
     outputs:
       stable_dimensions: ${{ steps.dimension-scanner.outputs.dimensions }}
