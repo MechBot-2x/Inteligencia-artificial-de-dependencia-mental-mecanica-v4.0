@@ -1,4 +1,6 @@
-name: Auto-Fix Dependencies
+name: Auto-Fix (Develop Only)
+  if: github.ref == 'refs/heads/develop'
+  run: mmai analyze . --auto-fix
 on:
   pull_request:
     branches: [ develop ]
