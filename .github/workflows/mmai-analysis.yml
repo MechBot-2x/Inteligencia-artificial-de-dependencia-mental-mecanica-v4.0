@@ -12,7 +12,12 @@ jobs:
     timeout-minutes: 15
     
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/cache@v3
+  with:
+    path: |
+      ~/.mmai/cache
+      ~/.cache/pip
+    key: ${{ runner.os }}-mmai-${{ hashFiles('**/requirements.txt') }}
     
     - name: Set up MechanicalMind
       uses: mechanicalmind/ai-action@v4
