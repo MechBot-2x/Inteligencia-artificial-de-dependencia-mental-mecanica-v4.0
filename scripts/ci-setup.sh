@@ -1,7 +1,5 @@
 #!/bin/bash
 # CI Setup Script v4.0
-
-# Install dependencies
 apt-get update && apt-get install -y \
     python3.10 \
     python3-pip \
