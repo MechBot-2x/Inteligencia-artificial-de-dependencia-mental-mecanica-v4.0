@@ -1,8 +1,8 @@
-# Comandos para Mejorar la Documentación API
+5# Comandos para Mejorar la Documentación API
 
 ## 1. Actualizar documentación REST API principal
 
-```bash
+
 # Crear/actualizar el archivo principal de API REST
 cat > docs/api/REST_API.md << 'EOF'
 # MechanicalMind AI REST API v4.0
