@@ -73,4 +73,3 @@ mmai-deploy init --env=production
 > **Equipo de Ingeniería**:  
 > 📅 Última revisión: {{LAST_UPDATED}}  
 > 🔗 [Documentación Técnica Avanzada](./ARCHITECTURE.md)
-```
