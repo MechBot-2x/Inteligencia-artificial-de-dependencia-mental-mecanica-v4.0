@@ -1,6 +1,3 @@
-## On-Premise (`ON_PREMISE.md`)
-
-```markdown
 # 🖥️ Despliegue On-Premise
 
 ## 1. Requisitos Hardware
