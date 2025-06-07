@@ -1,4 +1,3 @@
-# Cloud Setup (`CLOUD_SETUP.md`)
 
 # ☁️ Configuración en Entornos Cloud
 
