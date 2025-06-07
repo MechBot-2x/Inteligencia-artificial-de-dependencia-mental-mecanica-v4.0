@@ -1,6 +1,5 @@
 # Cloud Setup (`CLOUD_SETUP.md`)
 
-```markdown
 # ☁️ Configuración en Entornos Cloud
 
 ## 1. AWS
