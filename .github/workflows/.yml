@@ -1,4 +1,0 @@
-env:
-  MMAI_CI_MODE: true
-  MMAI_FAIL_ON: critical
-  MMAI_CACHE_DIR: /tmp/mmai-cache
