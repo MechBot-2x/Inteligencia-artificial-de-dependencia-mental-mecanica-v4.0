@@ -1,5 +1,5 @@
-1. Terraform
+##1. Terraform
 
 cd tools/terraform
 terraform init
-terraform apply -var="nodes=5"
+erraform apply -var="nodes=5"
