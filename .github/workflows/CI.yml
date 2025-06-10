@@ -22,4 +22,4 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest tests/ --cov=mechmind-dwv  # Ajusta el nombre del módulo
+          pytest tests/ --cov=mechanicalmind  # Ajusta el nombre del módulo
