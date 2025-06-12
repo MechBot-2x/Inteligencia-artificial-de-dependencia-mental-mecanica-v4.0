@@ -1,0 +1,8 @@
+docs/architecture/decision_records/
+├── 001-knowledge-graph.md         # Este documento
+├── assets/
+│   ├── knowledge_graph.png        # Diagrama visual
+│   └── graph_schema.graphml       # Esquema en GraphML
+└── test_cases/
+    ├── basic_queries.md           # Ejemplos de consultas
+    └── performance_tests.md       # Pruebas de rendimiento
