@@ -86,7 +86,7 @@ mmai stats --project ./ --format json
 
 ```bash
 # Configurar entorno
-git clone https://github.com/mechanicalmind/ai-core-v4.git
+git clone [h(https://github.com/mechmind-dwv/MechanicalMind-Dependency-AI-v4.0.git] 
 cd ai-core-v4
 pip install -e .[dev]
 
@@ -102,7 +102,7 @@ Apache 2.0 - Ver [LICENSE](LICENSE)
 
 **Equipo de Ingeniería**  
 📅 Última versión: 4.0.1  
-📧 Contacto: eng@mechanicalmind.ai  
+📧 Contacto: ia.mechmind@gmail.com  
 🐛 [Reportar Issues](https://github.com/mechanicalmind/ai-core-v4/issues)
 ```
 
