@@ -1,23 +1,3 @@
-# MechanicalMind Dependency AI v4.0 - Documentación Estructurada
-
-## Estructura de Documentación Completa
-
-```
-docs/
-├── README.md                      # Documento principal (que ya creamos)
-├── ARCHITECTURE.md                # Especificaciones técnicas detalladas
-├── API_REFERENCE.md               # Documentación completa de la API
-├── GETTING_STARTED.md             # Guía de inicio rápido
-├── DEPLOYMENT.md                  # Opciones de despliegue
-└── use_cases/                     # Casos de uso específicos
-    ├── CI_INTEGRATION.md          # Uso con sistemas CI/CD
-    ├── LEGACY_MIGRATION.md        # Migración desde versiones anteriores
-    └── CLOUD_DEPLOYMENT.md        # Configuración en entornos cloud
-```
-
-## Documento Principal Ampliado (`README.md`)
-
-```markdown
 # MechanicalMind Dependency AI v4.0
 
 ## 📌 Documentación Esencial
