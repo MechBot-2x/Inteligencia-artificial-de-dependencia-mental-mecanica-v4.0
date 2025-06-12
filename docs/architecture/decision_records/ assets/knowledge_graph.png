@@ -1,0 +1,31 @@
+# ADR-001: Implementación de Grafo de Conocimiento
+
+## Estado
+Aprobado - 2025-06-12
+
+## Contexto
+Necesitamos representar relaciones complejas entre:
+- Errores conocidos
+- Soluciones aplicables
+- Dependencias afectadas
+- Contexto técnico
+
+## Decisión
+Implementar grafo de conocimiento usando **Neo4j** con el siguiente esquema:
+
+```mermaid
+erDiagram
+    ERROR ||--o{ SOLUTION : "has_fix"
+    ERROR ||--o{ DEPENDENCY : "affects"
+    SOLUTION ||--o{ DEPENDENCY : "requires"
+    ERROR {
+        string code
+        string description
+        string severity
+    }
+    SOLUTION {
+        string id
+        string implementation
+        float effectiveness
+    }
+```
