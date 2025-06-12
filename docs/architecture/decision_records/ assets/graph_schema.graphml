@@ -1,0 +1,17 @@
+### Esquema Completo
+```cypher
+CREATE CONSTRAINT error_code IF NOT EXISTS
+FOR (e:Error) REQUIRE e.code IS UNIQUE;
+
+CREATE INDEX solution_id IF NOT EXISTS
+FOR (s:Solution) ON (s.id);
+
+// Relaciones principales
+CREATE
+  (e:Error {code: "PY-DEP-404"}),
+  (s:Solution {id: "FIX-101"}),
+  (d:Dependency {name: "numpy"}),
+  (e)-[:HAS_FIX]->(s),
+  (e)-[:AFFECTS]->(d),
+  (s)-[:REQUIRES]->(d)
+```
