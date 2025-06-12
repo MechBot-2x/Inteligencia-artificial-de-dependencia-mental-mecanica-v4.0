@@ -1,5 +1,4 @@
 ### Esquema Completo
-```cypher
 CREATE CONSTRAINT error_code IF NOT EXISTS
 FOR (e:Error) REQUIRE e.code IS UNIQUE;
 
@@ -14,4 +13,3 @@ CREATE
   (e)-[:HAS_FIX]->(s),
   (e)-[:AFFECTS]->(d),
   (s)-[:REQUIRES]->(d)
-```
