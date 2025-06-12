@@ -1,19 +1,5 @@
-# 001-knowledge-graph.md - Arquitectura del Grafo de Conocimiento
-
-```
-docs/architecture/decision_records/
-├── 001-knowledge-graph.md         # Este documento
-├── assets/
-│   ├── knowledge_graph.png        # Diagrama visual
-│   └── graph_schema.graphml       # Esquema en GraphML
-└── test_cases/
-    ├── basic_queries.md           # Ejemplos de consultas
-    └── performance_tests.md       # Pruebas de rendimiento
-```
-
 ## Documento Principal (`001-knowledge-graph.md`)
 
-```markdown
 # ADR-001: Implementación de Grafo de Conocimiento
 
 ## Estado
