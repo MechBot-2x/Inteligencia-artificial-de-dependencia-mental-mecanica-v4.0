@@ -1,0 +1,20 @@
+## Estructura de Documentación de Arquitectura (`ARCHITECTURE.md`)
+
+```
+docs/architecture/
+├── CORE_ARCHITECTURE.md           # Diseño central del sistema
+├── DATA_FLOW.md                   # Flujos de datos principales
+├── COMPONENT_SPECS/               # Especificaciones por componente
+│   ├── ANALYZER_MODULE.md         # Motor de análisis
+│   ├── KNOWLEDGE_ENGINE.md        # Sistema de base de conocimiento  
+│   ├── DEPENDENCY_RESOLVER.md     # Resolución de dependencias
+│   └── AUTO_FIXER.md              # Módulo de auto-reparación
+├── DECISION_RECORDS/              # ADRs (Architectural Decision Records)
+│   ├── 001-knowledge-graph.md     # Decisión sobre estructura de conocimiento
+│   ├── 002-error-matching.md      # Algoritmos de matching de errores
+│   └── 003-cloud-integration.md   # Decisiones sobre arquitectura cloud
+└── DIAGRAMS/                      # Diagramas técnicos
+    ├── sequence-diagrams/         # Diagramas de secuencia
+    ├── component-diagrams/        # Diagramas de componentes
+    └── deployment-diagrams/       # Diagramas de despliegue
+```
