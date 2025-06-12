@@ -1,6 +1,4 @@
 ## Documento Principal de Arquitectura (`CORE_ARCHITECTURE.md`)
-
-```markdown
 # Arquitectura del Núcleo - MechanicalMind AI v4.0
 
 ## 1. Diagrama de Alto Nivel
