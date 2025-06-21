@@ -16,7 +16,7 @@ reality-signer==2.4.0          # Firmas temporales irreversibles
 wormhole-protocol==5.2.1       # Comunicación interdimensional segura
 
 # MOTOR DE INFERENCIA NEURAL
-torch==2.7.1-rc1                  # Base para redes neuronales cuánticas
+torch==2,6.0                  # Base para redes neuronales cuánticas
 tensorflow==2.15.0             # Procesamiento de flujos temporales
 quantum-transformers==1.8.3    # Modelos de atención multidimensional
 
@@ -43,7 +43,6 @@ temporal-formatter==1.2.1      # Organización de líneas temporales
 # RESTRICCIONES DE HARDWARE CUÁNTICO
 quantum-core>=3.0.0 ; platform_machine == "quantum_x64"
 reality-accelerator>=2.0.0 ; sys_platform == "linux" and python_version >= "3.10"
-
 # FIRMA DE INTEGRIDAD DIMENSIONAL
 # Checksum: 8f4e2a7d1c9b3e6f5a2d8c7b1e0f9d4
 # Validación Temporal: 2248-11-23T09:55:28Z
