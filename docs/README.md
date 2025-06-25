@@ -95,7 +95,7 @@ jobs:
 
 ## Jerarquía de Archivos
 
-```
+```markdown
 knowledge/
 ├── errors/
 │   ├── python/
