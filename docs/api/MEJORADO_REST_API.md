@@ -1,4 +1,4 @@
-5# Comandos para Mejorar la Documentación API
+# Comandos para Mejorar la Documentación API
 
 ## 1. Actualizar documentación REST API principal
 
