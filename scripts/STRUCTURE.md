@@ -1,3 +1,4 @@
+```
 .github/
 └── workflows/
     ├── mmai-analysis.yml          # Workflow principal de análisis
@@ -5,3 +6,4 @@
 scripts/
 ├── ci-setup.sh                    # Script de configuración CI
 └── report-processor.py            # Procesamiento de reportes
+```
