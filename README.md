@@ -103,7 +103,7 @@ Apache 2.0 - Ver [LICENSE](LICENSE)
 **Equipo de Ingeniería**  
 📅 Última versión: 4.0.1  
 📧 Contacto: ia.mechmind@gmail.com  
-🐛 [Reportar Issues](https://github.com/mechanicalmind/ai-core-v4/issues)
+🐛 [Reportar Issues](https://github.com/mechmind-dwv/MechanicalMind-Dependency-AI-v4.0/issues)
 ```
 
 ## Notas Clave de la Versión 4.0:
