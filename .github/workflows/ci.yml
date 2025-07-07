@@ -1,8 +1,6 @@
 name: CI Pipeline
 
-push:
-on: 
-push_requesch:
+on: push_requesch
 
 jobs:
   test:
