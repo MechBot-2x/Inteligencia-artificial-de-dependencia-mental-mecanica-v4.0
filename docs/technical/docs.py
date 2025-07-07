@@ -1,5 +1,3 @@
-## 🏗️ Estructura del Proyecto
-
 | Directorio | Contenido |
 |------------|-----------|
 | `/mechanicalmind/core` | Núcleo analítico |
