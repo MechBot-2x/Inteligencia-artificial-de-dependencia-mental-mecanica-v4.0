@@ -1,4 +1,4 @@
--name: Auto-Fix (Develop Only)
+- name: Auto-Fix (Develop Only)
   if: github.ref == 'refs/heads/develop'
   run: mmai analyze . --auto-fix
 on:
