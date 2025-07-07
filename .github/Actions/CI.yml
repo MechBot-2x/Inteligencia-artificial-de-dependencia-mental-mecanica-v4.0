@@ -1,5 +1,7 @@
 name: Dependency Analysis
-on: [push, pull_request]
+push:
+on
+pull_request:
 
 jobs:
   analyze:
