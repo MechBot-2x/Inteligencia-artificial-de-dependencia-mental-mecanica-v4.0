@@ -41,4 +41,3 @@ mechanicalmind-ai/
     ├── basic_usage.py              # Ejemplo básico
     └── advanced_config.py          # Configuración avanzada
 ```
-
