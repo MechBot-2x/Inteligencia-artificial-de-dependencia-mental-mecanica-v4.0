@@ -1,4 +1,5 @@
-  name: "Reality Stabilization "
+# FASE 1: VERIFICACIÓN DEL CONTINUUM
+    name: "Estabilización de Realidad"
     runs-on: quantum-ubuntu-24.04
     outputs:
       stable_dimensions: ${{ steps.dimension-scanner.outputs.dimensions }}
@@ -25,4 +26,4 @@
           STABILITY=$(python tools/reality_analyzer.py \
             --input ${{ steps.dimension-scanner.outputs.dimensions }} \
             --mode full)
-          echo "::set-output name=stability::$STABILITY"
+          echo "::set-output name=stability::$STABILITY
