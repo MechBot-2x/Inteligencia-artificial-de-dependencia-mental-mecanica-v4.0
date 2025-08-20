@@ -1,10 +1,11 @@
 repos:
 -   repo: https://github.com/psf/black
-    rev: 21.5b1
+    rev: 24.3.0  # Versión estable más reciente
     hooks:
     - id: black
       language_version: python3
 -   repo: https://github.com/PyCQA/flake8
-    rev: 3.9.2
+    rev: 7.0.0  # Versión estable más reciente
     hooks:
     - id: flake8
+      additional_dependencies: [importlib-metadata<5.0.0]
