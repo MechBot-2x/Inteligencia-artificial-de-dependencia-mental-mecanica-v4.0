@@ -1,1 +1,10 @@
-pre-commit run --all-files --show-diff-on-failure
+repos:
+-   repo: https://github.com/psf/black
+    rev: 21.5b1
+    hooks:
+    - id: black
+      language_version: python3
+-   repo: https://github.com/PyCQA/flake8
+    rev: 3.9.2
+    hooks:
+    - id: flake8
